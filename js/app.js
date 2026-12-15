@@ -666,7 +666,10 @@
 
   function bindEvents() {
     document.querySelectorAll('.sidebar-link').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+        switchTab(btn.dataset.tab);
+      });
     });
 
     document.getElementById('sdg-goals-grid').addEventListener('click', e => {
@@ -750,13 +753,16 @@
     });
 
     // Quick AI & Chat AI
-    document.getElementById('btn-quick-ai').addEventListener('click', () => {
-      const q = document.getElementById('quick-ai-input').value.trim();
-      if (!q) return;
-      switchTab('ai-analytics');
-      handleAiQuestion(q);
-      document.getElementById('quick-ai-input').value = '';
-    });
+    const btnQuickAi = document.getElementById('btn-quick-ai');
+    if (btnQuickAi) {
+      btnQuickAi.addEventListener('click', () => {
+        const q = document.getElementById('quick-ai-input').value.trim();
+        if (!q) return;
+        switchTab('ai-analytics');
+        handleAiQuestion(q);
+        document.getElementById('quick-ai-input').value = '';
+      });
+    }
     document.getElementById('form-ai-chat').addEventListener('submit', e => {
       e.preventDefault();
       const inp = document.getElementById('ai-chat-input');
