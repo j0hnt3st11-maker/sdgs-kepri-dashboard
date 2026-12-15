@@ -1,0 +1,98 @@
+:root {
+  --sdg-navy: #19486A;
+  --sdg-royal: #00689D;
+  --sdg-ocean: #0A97D9;
+  --sdg-cyan: #26BDE2;
+  --sdg-green: #4C9F38;
+  --bg: #f8fafc;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg);
+  color: #0f172a;
+}
+
+.sdg-spectrum-bar {
+  height: 5px;
+  width: 100%;
+  background: linear-gradient(
+    to right,
+    #E5243B 0% 5.88%,
+    #DDA63A 5.88% 11.76%,
+    #4C9F38 11.76% 17.64%,
+    #C5192D 17.64% 23.52%,
+    #FF3A21 23.52% 29.40%,
+    #26BDE2 29.40% 35.28%,
+    #FCC30B 35.28% 41.16%,
+    #A21942 41.16% 47.04%,
+    #FD6925 47.04% 52.92%,
+    #DD1367 52.92% 58.80%,
+    #FD9D24 58.80% 64.68%,
+    #BF8B2E 64.68% 70.56%,
+    #3F7E44 70.56% 76.44%,
+    #0A97D9 76.44% 82.32%,
+    #56C02B 82.32% 88.20%,
+    #00689D 88.20% 94.08%,
+    #19486A 94.08% 100%
+  );
+}
+
+.sidebar-link {
+  transition: all 0.15s ease;
+}
+
+.sidebar-link.active {
+  background: rgba(10, 151, 217, 0.22);
+  color: #7dd3fc;
+  border-left: 3px solid #26BDE2;
+}
+
+.sdg-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sdg-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(15, 41, 66, 0.08);
+}
+
+.badge-provisional {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.badge-verified {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
+.badge-pending {
+  background-color: #e0f2fe;
+  color: #075985;
+  border: 1px solid #7dd3fc;
+}
+
+.badge-revision {
+  background-color: #ffe4e6;
+  color: #9f1239;
+  border: 1px solid #fda4af;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
